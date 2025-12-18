@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointment System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(120deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 420px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #4a4a4a;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .appointments {
+            margin-top: 25px;
+        }
+
+        .appointments h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .appointments ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .appointments li {
+            background: #f3f4ff;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Appointment Management System</h2>
+
+    <form method="post">
+        <label>Name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Date & Time</label>
+        <input type="datetime-local" name="datetime" required>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <div class="appointments">
+        <h3>Scheduled Appointments</h3>
+        <ul>
+            {% for a in appointments %}
+                <li>
+                    {{ a.name }} <br>
+                    {{ a.date_time.strftime("%d-%m-%Y %I:%M %p") }}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="footer">
+        Built with Python & Flask
+    </div>
+</div>
+
+</body>
+</html>
